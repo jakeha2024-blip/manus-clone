@@ -1,0 +1,79 @@
+name: hark-zerobase (windows matrix)
+on:
+  push:
+    branches: [hark/zerobase-1208]
+  workflow_dispatch:
+concurrency:
+  group: hark-zerobase-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pytest:
+    name: pytest shard ${{ matrix.shard }}/18
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+      PYTHONPATH: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -q -r backend/requirements.txt -r backend/requirements-dev.txt pytest pytest-asyncio
+      - name: collect and run this shard
+        run: |
+          python - <<'PY' > shard.txt
+          import glob
+          files = sorted(glob.glob("tests/test_*.py"))
+          print(" ".join(f for i, f in enumerate(files) if i % 18 == ${{ matrix.shard }} - 1))
+          PY
+          echo "files: $(cat shard.txt)"
+          if [ -s shard.txt ] && [ -n "$(tr -d ' \n' < shard.txt)" ]; then
+            python -m pytest -q -p no:cacheprovider $(cat shard.txt) --junitxml=junit-${{ matrix.shard }}.xml 2>&1 | tee pytest-${{ matrix.shard }}.log
+            exit ${PIPESTATUS[0]}
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pytest-${{ matrix.shard }}
+          path: |
+            pytest-${{ matrix.shard }}.log
+            junit-${{ matrix.shard }}.xml
+  frontend:
+    name: frontend build + grep gate
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: build (timed)
+        run: |
+          s=$(date +%s%N); npm run build; e=$(date +%s%N)
+          echo "build_seconds=$(( (e-s)/1000000 ))ms" | tee build.txt
+          ls -l dist/assets | tee -a build.txt
+      - name: fake billing UI gate (Upgrade/credits/pricing in src, fixture data excluded)
+        run: |
+          n=$(grep -rn "Upgrade\|credits\|pricing" src --exclude=share-fixture.json | wc -l)
+          echo "grep_hits=$n" | tee -a build.txt
+          test "$n" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-build
+          path: frontend/build.txt

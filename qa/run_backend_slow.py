@@ -15,7 +15,15 @@ from app import llm
 DELAY = float(os.environ.get("MOCK_DELAY", "1.5"))
 _orig = llm.MockLLM.complete
 async def slow(self, messages):
-    await asyncio.sleep(DELAY); return await _orig(self, messages)
+    await asyncio.sleep(DELAY)
+    sys0 = str(messages[0].get("content", "")) if messages else ""
+    if os.environ.get("MOCK_PROSE") and sys0.startswith(("Answer the user directly", "Write the requested text")):
+        # measurement seam for the direct/compose path: the mock answers in prose (a real model does),
+        # sized to the requested length so the deterministic length check is exercised end to end
+        import re as _re
+        m = _re.search(r"about (\d+) characters", sys0)
+        return ("가나다라마바사 " * 200)[: int(m.group(1))] if m else "고양이는 독립적이면서도 다정한 반려동물이에요."
+    return await _orig(self, messages)
 llm.MockLLM.complete = slow
 
 from app.models import keychat, providers

@@ -159,11 +159,18 @@ async def _browser_call(sbx, action: str, args: dict, ctx=None) -> dict:
     await _ensure_browserd(sbx)
     a = {"action": action, **{k: v for k, v in args.items() if k != "action"}}
     port = getattr(sbx, "browser_port", 9339)
+    result_file = f".mc/result_{port}.json"  # browserd writes every result here too (calls are serialised per sandbox)
     r = await sbx.shell(f"MC_BROWSER_PORT={port} python3 .mc/browserd.py call {_q(json.dumps(a))}", timeout=90)
-    marked = [l for l in r["output"].splitlines() if l.startswith("__MC_RESULT__")]
-    try:
-        res = json.loads(marked[-1][len("__MC_RESULT__"):])
-    except (ValueError, IndexError):
+    res = _browser_result(r["output"])
+    if res is None:
+        # shell() keeps only the last 8000 characters: a long extract cuts the marker off its line
+        # (live 2026-12-08: "browser driver failed (exit 0): 12월 08일 10:00시 현재 11.8 ..." with the data present)
+        try:
+            raw = base64.b64decode(await sbx.read_b64(result_file)).decode("utf-8", "replace")
+            res = json.loads(raw) if raw.strip() else None
+        except Exception:
+            res = None
+    if res is None:
         res = {"error": f"browser driver failed (exit {r['exit_code']}): {r['output'][-800:]}"}
     if selector := res.get("missing_selector"):
         return {**res, "error": f"페이지에 해당 요소가 없어요. 선택자: {selector}"}
@@ -185,6 +192,15 @@ async def _browser_call(sbx, action: str, args: dict, ctx=None) -> dict:
     if res.get("error"):
         raise RuntimeError(res["error"])
     return res
+
+
+def _browser_result(output: str) -> dict | None:
+    marked = [l for l in str(output or "").splitlines() if l.startswith("__MC_RESULT__")]
+    try:
+        res = json.loads(marked[-1][len("__MC_RESULT__"):])
+    except (ValueError, IndexError):
+        return None
+    return res if isinstance(res, dict) else None
 
 
 def save_screenshot(sid: str, b64: str) -> str:

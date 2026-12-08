@@ -47,15 +47,15 @@ const voice = () => toggleVoice(text, send)
 const onKey = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit() } }
 const useCard = p => { text.value = t(p); box.value?.focus() }
 const cards = [
-  { label: '체험단 신청', tone: 'blue', prompt: '얼굴 케어 무료 배송형 체험단을 찾아서 신청해 줘',
-    p: 'M2 3.5h20v17H2z M2 7.5h20 M8.5 11.2l-2.4 2.6 2.4 2.6 M15.5 11.2l2.4 2.6-2.4 2.6 M13.2 10.2l-2.4 7.2' },
-  { label: '무료 인프라 탐색', tone: 'green', prompt: '지금 가입 가능한 무료 서버·API를 찾아서 정리해 줘',
-    p: 'M2 22l9.2-9.2 M21.6 2.4l-9.2 9.2 M7.6 14.4l2.6 2.6 M11.8 10.2l2.6 2.6 M14.6 5.2l4.2 4.2 M19 2.8l2.6-1 1 2.6-1 2.6' },
-  { label: '웹 자동화', tone: 'red', prompt: '브라우저로 이 사이트에서 필요한 정보를 수집해 줘: ',
+  { label: 'Build a website', tone: 'blue', prompt: 'Build a website for ',
+    p: 'M2 3.5h20v17H2z M2 7.5h20', p2: 'M8.5 11.2l-2.4 2.6 2.4 2.6 M15.5 11.2l2.4 2.6-2.4 2.6 M13.2 10.2l-2.4 7.2' },
+  { label: 'Create slides', tone: 'red', prompt: 'Create a slide deck about ',
     p: 'M2.5 8.5h19v12h-19z M4.5 5.5h15 M7 2.5h10' },
-  { label: '리서치', tone: 'amber', prompt: '다음을 조사하고 핵심만 요약해 줘: ',
+  { label: 'Research a topic', tone: 'green', prompt: 'Research and summarise ',
+    p: 'M2 22l9.2-9.2 M21.6 2.4l-9.2 9.2 M7.6 14.4l2.6 2.6 M11.8 10.2l2.6 2.6 M14.6 5.2l4.2 4.2 M19 2.8l2.6-1 1 2.6-1 2.6' },
+  { label: 'Make a video', tone: 'amber', prompt: 'Make a short video about ',
     p: 'M2.5 2.5h19v19h-19z M9 7.2l6.6 4.8-6.6 4.8z' },
-  { label: '코딩', tone: 'grey', prompt: '이 작업을 코드로 자동화해 줘: ',
+  { label: 'Explore more', tone: 'grey', prompt: 'Show me what you can do with ',
     p: 'M4.2 12h.01 M12 12h.01 M19.8 12h.01', sw: 3.6 },
 ]
 </script>
@@ -63,7 +63,7 @@ const cards = [
   <section class="home">
     <header class="topbar">
       <button class="model" data-test="model-pill" @click="pickModels">
-        <ProviderIcon :provider="model.maker" :size="16" /><span :title="model.id">{{ modelText }}</span>
+        <ProviderIcon v-if="model.own" :provider="model.maker" :size="16" /><span :title="model.id">{{ modelText }}</span>
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5L8 10l3.5-3.5"/></svg>
       </button>
       <span class="pill" data-test="status-pill">{{ t('Private mode') }}</span>

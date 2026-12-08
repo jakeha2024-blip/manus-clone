@@ -1,0 +1,52 @@
+[
+ {
+  "case": "#3 1+1",
+  "target": "live openbot.ink (before fix)",
+  "ack_ms": 472,
+  "first_content_ms": 472,
+  "total_s": 5.7,
+  "tools": 1,
+  "status": "completed",
+  "partial": false
+ },
+ {
+  "case": "#4 고양이 한 문장",
+  "target": "live openbot.ink (before fix)",
+  "ack_ms": 275,
+  "first_content_ms": 275,
+  "total_s": 70.0,
+  "tools": 1,
+  "status": "completed",
+  "partial": false
+ },
+ {
+  "case": "#5 파이썬 정렬",
+  "target": "live openbot.ink (before fix)",
+  "ack_ms": 298,
+  "first_content_ms": 298,
+  "total_s": 6.6,
+  "tools": 1,
+  "status": "completed",
+  "partial": false
+ },
+ {
+  "case": "#6 서울 날씨",
+  "target": "live openbot.ink (before fix)",
+  "ack_ms": 277,
+  "first_content_ms": 277,
+  "total_s": 152.0,
+  "tools": 6,
+  "status": "waiting",
+  "partial": false
+ },
+ {
+  "case": "#10 AI 역사 800자",
+  "target": "live openbot.ink (before fix)",
+  "ack_ms": 306,
+  "first_content_ms": 306,
+  "total_s": 341.6,
+  "tools": 10,
+  "status": "completed",
+  "partial": true
+ }
+]

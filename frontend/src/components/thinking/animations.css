@@ -5,6 +5,7 @@
   --ease-out-quint: cubic-bezier(.23, 1, .32, 1);   /* step items, collapse */
   --ease-drawer: cubic-bezier(.32, .72, 0, 1);      /* planner expand height */
   --ease-tw: cubic-bezier(.4, 0, .2, 1);            /* chevron, tailwind default */
+  --ease-motion: cubic-bezier(0.22, 1, 0.36, 1);    /* product motion spec: step/ticker transitions (150-300ms, transform/opacity) */
   --dur-shimmer: 4000ms;      /* .shimmer-text gradient sweep */
   --dur-shimmer-pass: 1333ms; /* highlight pass */
   --dur-status-fade: 350ms;   /* status row fade-in, ease-in */
@@ -60,7 +61,7 @@
 .th-item-leave-to { opacity: 0; transform: translateY(-6px); }
 
 /* Vue <Transition name="th-ticker"> (mode="out-in" not used: overlap like source) */
-.th-ticker-enter-active, .th-ticker-leave-active { transition: opacity var(--dur-ticker) var(--ease-out-quint), transform var(--dur-ticker) var(--ease-out-quint); }
+.th-ticker-enter-active, .th-ticker-leave-active { transition: opacity var(--dur-ticker) var(--ease-motion), transform var(--dur-ticker) var(--ease-motion); }
 .th-ticker-leave-active { position: absolute; inset: 0; }
 .th-ticker-enter-from { opacity: 0; transform: translateY(100%); }
 .th-ticker-leave-to { opacity: 0; transform: translateY(-100%); }

@@ -1,0 +1,702 @@
+{
+ "pairs": {
+  "1440x900/run1/home": {
+   "error": "[Errno 2] No such file or directory: '/workspace/work/mc/capF/1440x900/run1/real-home.png'"
+  },
+  "1440x900/run1/task-computer": {
+   "whole": {
+    "pixels": 1292623,
+    "ink_px": 441615,
+    "pm_ink": 97.33,
+    "pm": 99.09,
+    "ssim": 0.982
+   },
+   "masked_px": 3377,
+   "masks": [
+    [
+     55,
+     852,
+     42,
+     16,
+     "brand-word:Manus"
+    ],
+    [
+     763,
+     16,
+     39,
+     15,
+     "brand-word:Manus"
+    ],
+    [
+     736,
+     69,
+     36,
+     14,
+     "brand-word:Manus"
+    ],
+    [
+     18,
+     12,
+     24,
+     24,
+     "logo:svg"
+    ],
+    [
+     21,
+     15,
+     18,
+     18,
+     "logo:svg"
+    ],
+    [
+     29,
+     848,
+     24,
+     24,
+     "logo:svg"
+    ],
+    [
+     740,
+     16,
+     16,
+     16,
+     "logo:svg"
+    ],
+    [
+     19,
+     13,
+     22,
+     22,
+     "logo:svg"
+    ],
+    [
+     16,
+     10,
+     28,
+     28,
+     "logo:clone"
+    ]
+   ],
+   "regions": {
+    "sidebar": null,
+    "header": {
+     "pixels": 33776,
+     "ink_px": 2937,
+     "pm_ink": 100.0,
+     "pm": 100.0,
+     "ssim": 0.9997,
+     "rect_xywh": [
+      0,
+      0,
+      720,
+      48
+     ],
+     "real_box": [
+      0,
+      0,
+      720,
+      48
+     ],
+     "clone_box": [
+      0,
+      0,
+      720,
+      48
+     ]
+    },
+    "composer": {
+     "pixels": 47712,
+     "ink_px": 37844,
+     "pm_ink": 97.14,
+     "pm": 97.73,
+     "ssim": 0.9474,
+     "rect_xywh": [
+      0,
+      832,
+      720,
+      68
+     ],
+     "real_box": [
+      0,
+      832,
+      720,
+      68
+     ],
+     "clone_box": [
+      12,
+      832,
+      696,
+      56
+     ]
+    },
+    "chat": {
+     "pixels": 645968,
+     "ink_px": 365212,
+     "pm_ink": 97.64,
+     "pm": 98.67,
+     "ssim": 0.9747,
+     "rect_xywh": [
+      0,
+      0,
+      720,
+      900
+     ],
+     "real_box": [
+      0,
+      0,
+      720,
+      900
+     ],
+     "clone_box": [
+      0,
+      0,
+      720,
+      900
+     ]
+    },
+    "computer": {
+     "pixels": 646655,
+     "ink_px": 76403,
+     "pm_ink": 95.84,
+     "pm": 99.51,
+     "ssim": 0.9893,
+     "rect_xywh": [
+      720,
+      0,
+      720,
+      900
+     ],
+     "real_box": [
+      720,
+      0,
+      720,
+      900
+     ],
+     "clone_box": [
+      720,
+      0,
+      720,
+      900
+     ]
+    }
+   }
+  },
+  "1440x900/run1/task-chat": {
+   "whole": {
+    "pixels": 1292920,
+    "ink_px": 137183,
+    "pm_ink": 83.16,
+    "pm": 98.21,
+    "ssim": 0.9609
+   },
+   "masked_px": 3080,
+   "masks": [
+    [
+     60,
+     16,
+     54,
+     20,
+     "brand-word:Manus"
+    ],
+    [
+     375,
+     852,
+     42,
+     16,
+     "brand-word:Manus"
+    ],
+    [
+     22,
+     14,
+     24,
+     24,
+     "logo:svg"
+    ],
+    [
+     25,
+     17,
+     18,
+     18,
+     "logo:svg"
+    ],
+    [
+     349,
+     861,
+     16,
+     16,
+     "logo:svg"
+    ],
+    [
+     349,
+     848,
+     24,
+     24,
+     "logo:svg"
+    ],
+    [
+     18,
+     14,
+     24,
+     24,
+     "logo:svg"
+    ],
+    [
+     20,
+     14,
+     20,
+     24,
+     "logo:clone"
+    ]
+   ],
+   "regions": {
+    "sidebar": null,
+    "header": {
+     "pixels": 73128,
+     "ink_px": 6731,
+     "pm_ink": 51.42,
+     "pm": 95.53,
+     "ssim": 0.9107,
+     "rect_xywh": [
+      0,
+      0,
+      1440,
+      52
+     ],
+     "real_box": [
+      0,
+      0,
+      1440,
+      52
+     ],
+     "clone_box": [
+      0,
+      0,
+      1440,
+      52
+     ]
+    },
+    "composer": {
+     "pixels": 86672,
+     "ink_px": 45039,
+     "pm_ink": 97.42,
+     "pm": 98.66,
+     "ssim": 0.97,
+     "rect_xywh": [
+      320,
+      790,
+      800,
+      110
+     ],
+     "real_box": [
+      320,
+      790,
+      800,
+      110
+     ],
+     "clone_box": [
+      332,
+      790,
+      776,
+      98
+     ]
+    },
+    "chat": {
+     "pixels": 1292920,
+     "ink_px": 137183,
+     "pm_ink": 83.16,
+     "pm": 98.21,
+     "ssim": 0.9609,
+     "rect_xywh": [
+      0,
+      0,
+      1440,
+      900
+     ],
+     "real_box": [
+      0,
+      0,
+      1440,
+      900
+     ],
+     "clone_box": [
+      0,
+      0,
+      1440,
+      900
+     ]
+    },
+    "computer": null
+   }
+  },
+  "1440x900/run2/home": {
+   "error": "[Errno 2] No such file or directory: '/workspace/work/mc/capF/1440x900/run2/real-home.png'"
+  },
+  "1440x900/run2/task-computer": {
+   "whole": {
+    "pixels": 1292623,
+    "ink_px": 441615,
+    "pm_ink": 97.33,
+    "pm": 99.09,
+    "ssim": 0.982
+   },
+   "masked_px": 3377,
+   "masks": [
+    [
+     55,
+     852,
+     42,
+     16,
+     "brand-word:Manus"
+    ],
+    [
+     763,
+     16,
+     39,
+     15,
+     "brand-word:Manus"
+    ],
+    [
+     736,
+     69,
+     36,
+     14,
+     "brand-word:Manus"
+    ],
+    [
+     18,
+     12,
+     24,
+     24,
+     "logo:svg"
+    ],
+    [
+     21,
+     15,
+     18,
+     18,
+     "logo:svg"
+    ],
+    [
+     29,
+     848,
+     24,
+     24,
+     "logo:svg"
+    ],
+    [
+     740,
+     16,
+     16,
+     16,
+     "logo:svg"
+    ],
+    [
+     19,
+     13,
+     22,
+     22,
+     "logo:svg"
+    ],
+    [
+     16,
+     10,
+     28,
+     28,
+     "logo:clone"
+    ]
+   ],
+   "regions": {
+    "sidebar": null,
+    "header": {
+     "pixels": 33776,
+     "ink_px": 2937,
+     "pm_ink": 100.0,
+     "pm": 100.0,
+     "ssim": 0.9997,
+     "rect_xywh": [
+      0,
+      0,
+      720,
+      48
+     ],
+     "real_box": [
+      0,
+      0,
+      720,
+      48
+     ],
+     "clone_box": [
+      0,
+      0,
+      720,
+      48
+     ]
+    },
+    "composer": {
+     "pixels": 47712,
+     "ink_px": 37844,
+     "pm_ink": 97.14,
+     "pm": 97.73,
+     "ssim": 0.9474,
+     "rect_xywh": [
+      0,
+      832,
+      720,
+      68
+     ],
+     "real_box": [
+      0,
+      832,
+      720,
+      68
+     ],
+     "clone_box": [
+      12,
+      832,
+      696,
+      56
+     ]
+    },
+    "chat": {
+     "pixels": 645968,
+     "ink_px": 365212,
+     "pm_ink": 97.64,
+     "pm": 98.67,
+     "ssim": 0.9747,
+     "rect_xywh": [
+      0,
+      0,
+      720,
+      900
+     ],
+     "real_box": [
+      0,
+      0,
+      720,
+      900
+     ],
+     "clone_box": [
+      0,
+      0,
+      720,
+      900
+     ]
+    },
+    "computer": {
+     "pixels": 646655,
+     "ink_px": 76403,
+     "pm_ink": 95.84,
+     "pm": 99.51,
+     "ssim": 0.9893,
+     "rect_xywh": [
+      720,
+      0,
+      720,
+      900
+     ],
+     "real_box": [
+      720,
+      0,
+      720,
+      900
+     ],
+     "clone_box": [
+      720,
+      0,
+      720,
+      900
+     ]
+    }
+   }
+  },
+  "1440x900/run2/task-chat": {
+   "whole": {
+    "pixels": 1292920,
+    "ink_px": 137183,
+    "pm_ink": 83.16,
+    "pm": 98.21,
+    "ssim": 0.9609
+   },
+   "masked_px": 3080,
+   "masks": [
+    [
+     60,
+     16,
+     54,
+     20,
+     "brand-word:Manus"
+    ],
+    [
+     375,
+     852,
+     42,
+     16,
+     "brand-word:Manus"
+    ],
+    [
+     22,
+     14,
+     24,
+     24,
+     "logo:svg"
+    ],
+    [
+     25,
+     17,
+     18,
+     18,
+     "logo:svg"
+    ],
+    [
+     349,
+     861,
+     16,
+     16,
+     "logo:svg"
+    ],
+    [
+     349,
+     848,
+     24,
+     24,
+     "logo:svg"
+    ],
+    [
+     18,
+     14,
+     24,
+     24,
+     "logo:svg"
+    ],
+    [
+     20,
+     14,
+     20,
+     24,
+     "logo:clone"
+    ]
+   ],
+   "regions": {
+    "sidebar": null,
+    "header": {
+     "pixels": 73128,
+     "ink_px": 6731,
+     "pm_ink": 51.42,
+     "pm": 95.53,
+     "ssim": 0.9107,
+     "rect_xywh": [
+      0,
+      0,
+      1440,
+      52
+     ],
+     "real_box": [
+      0,
+      0,
+      1440,
+      52
+     ],
+     "clone_box": [
+      0,
+      0,
+      1440,
+      52
+     ]
+    },
+    "composer": {
+     "pixels": 86672,
+     "ink_px": 45039,
+     "pm_ink": 97.42,
+     "pm": 98.66,
+     "ssim": 0.97,
+     "rect_xywh": [
+      320,
+      790,
+      800,
+      110
+     ],
+     "real_box": [
+      320,
+      790,
+      800,
+      110
+     ],
+     "clone_box": [
+      332,
+      790,
+      776,
+      98
+     ]
+    },
+    "chat": {
+     "pixels": 1292920,
+     "ink_px": 137183,
+     "pm_ink": 83.16,
+     "pm": 98.21,
+     "ssim": 0.9609,
+     "rect_xywh": [
+      0,
+      0,
+      1440,
+      900
+     ],
+     "real_box": [
+      0,
+      0,
+      1440,
+      900
+     ],
+     "clone_box": [
+      0,
+      0,
+      1440,
+      900
+     ]
+    },
+    "computer": null
+   }
+  }
+ },
+ "stability": {
+  "1440x900/real-home": {
+   "error": "[Errno 2] No such file or directory: '/workspace/work/mc/capF/1440x900/run1/real-home.png'"
+  },
+  "1440x900/real-share": {
+   "pixels": 1293016,
+   "ink_px": 131222,
+   "pm_ink": 100.0,
+   "pm": 100.0,
+   "ssim": 1.0
+  },
+  "1440x900/real-share-computer": {
+   "pixels": 1292831,
+   "ink_px": 437411,
+   "pm_ink": 100.0,
+   "pm": 100.0,
+   "ssim": 1.0
+  },
+  "1440x900/clone-home": {
+   "error": "[Errno 2] No such file or directory: '/workspace/work/mc/capF/1440x900/run1/clone-home.png'"
+  },
+  "1440x900/clone-task": {
+   "pixels": 1295216,
+   "ink_px": 438814,
+   "pm_ink": 100.0,
+   "pm": 100.0,
+   "ssim": 1.0
+  },
+  "1440x900/clone-task-closed": {
+   "pixels": 1295424,
+   "ink_px": 131512,
+   "pm_ink": 100.0,
+   "pm": 100.0,
+   "ssim": 1.0
+  },
+  "1440x900/real-share-n": {
+   "error": "[Errno 2] No such file or directory: '/workspace/work/mc/capF/1440x900/run1/real-share-n.png'"
+  },
+  "1440x900/clone-task-n": {
+   "error": "[Errno 2] No such file or directory: '/workspace/work/mc/capF/1440x900/run1/clone-task-n.png'"
+  }
+ }
+}

@@ -94,17 +94,8 @@ const toggleComputer = () => action(async () => {
 <template>
   <div class="settings-feature" :data-test="'feature-' + view">
     <template v-if="view === 'upgrade'">
-      <h2>{{ t('Plan comparison') }}</h2>
-      <div class="settings-cards">
-        <div class="settings-card">
-          <h3>{{ t('Free') }}</h3><p>{{ t('Local tasks and your own model') }}</p>
-          <button class="settings-btn" disabled>{{ t('Current plan') }}</button>
-        </div>
-        <div v-for="[plan, description] in [['Plus', 'More credits for everyday tasks'], ['Pro', 'Higher limits for frequent use']]" :key="plan" class="settings-card">
-          <h3>{{ t(plan) }}</h3><p>{{ t(description) }}</p>
-          <button class="settings-btn settings-btn--primary" @click="status = 'There is no billing in the personal version.'">{{ t('Choose plan') }}</button>
-        </div>
-      </div>
+      <span class="settings-pill" data-test="plan-status" role="status">{{ t('Personal instance · no billing') }}</span>
+      <p>{{ t('Every feature is available. Add your own model key to use more models.') }}</p>
       <button class="settings-btn" @click="openSettings('models')">{{ t('Connect model') }}</button>
     </template>
     <template v-else-if="view === 'recovery'">
@@ -118,18 +109,15 @@ const toggleComputer = () => action(async () => {
     </template>
     <template v-else-if="view === 'referrals'">
       <h2>{{ t('Invite friends') }}</h2>
-      <p>{{ t('Each invite can be redeemed once for 2,500 local credits.') }}</p>
+      <p>{{ t('Each invite link can be used once.') }}</p>
       <button class="settings-btn settings-btn--primary" :disabled="busy" @click="makeInvite">{{ t('Create invite link') }}</button>
       <div v-for="inviteItem in referrals.invites" :key="inviteItem.token" class="settings-row">
         <input :value="inviteUrl(inviteItem.token)" :aria-label="t('Invite link')" readonly @focus="$event.target.select()">
         <button class="settings-btn" :disabled="busy" @click="copyInvite(inviteItem.token)">{{ t(copied === inviteItem.token ? 'Copied' : 'Copy') }}</button>
       </div>
-      <h3 class="settings-row">{{ t('Credit ledger') }} <span data-test="credit-balance">{{ number(referrals.balance) }}</span></h3>
-      <div v-for="(entry, i) in referrals.ledger" :key="i" class="settings-row"><small>{{ date(entry.created) }}</small> +{{ number(entry.credits) }}</div>
-      <p v-if="!busy && !referrals.ledger.length">{{ t('No credit activity yet') }}</p>
     </template>
     <template v-else-if="view === 'redeem'">
-      <p>{{ t('Each invite can be redeemed once for 2,500 local credits.') }}</p>
+      <p>{{ t('Each invite link can be used once.') }}</p>
       <button class="settings-btn settings-btn--primary" :disabled="busy || !!status" @click="acceptInvite">{{ t('Accept invitation') }}</button>
     </template>
     <template v-else-if="view === 'skills'">

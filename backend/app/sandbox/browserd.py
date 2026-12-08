@@ -370,4 +370,14 @@ if __name__ == "__main__":
         serve()
     else:
         # marker line: merged stdout/stderr may carry unrelated noise (warnings, coverage, locale) after it
-        print("__MC_RESULT__" + json.dumps(call(json.loads(sys.argv[2] if len(sys.argv) > 2 else "{}"))), flush=True)
+        result = json.dumps(call(json.loads(sys.argv[2] if len(sys.argv) > 2 else "{}")))
+        # The sandbox shell keeps only the last 8000 characters of output, so a long extract would lose the
+        # marker at the start of its line; the whole result also goes to a file the caller reads uncapped.
+        out = os.environ.get("MC_RESULT_FILE") or os.path.join(".mc", f"result_{os.environ.get('MC_BROWSER_PORT', '9339')}.json")
+        if os.path.isdir(os.path.dirname(out) or "."):
+            try:
+                with open(out, "w", encoding="utf-8") as f:
+                    f.write(result)
+            except OSError:
+                pass
+        print("__MC_RESULT__" + result, flush=True)

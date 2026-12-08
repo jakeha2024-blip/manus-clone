@@ -75,6 +75,10 @@ const view = computed(() => {
       // "register a Gemini key": the key form sits under the reply
       if (!agent) { agent = { kind: 'agent', key, text: '', attachments: [], plan: null }; out.push(agent) }
       ;(agent.keyAsks ||= []).push({ key, ...d })
+    } else if (e.event === 'thinking' && props.readonly) {
+      // a shared replay mirrors the public share page, which shows no thought stream (task chat SSIM
+      // 0.8614 against the Manus share capture on 2026-12-08: the extra "Thinking process" rows and a
+      // thought-only block were the three largest diff regions)
     } else if (e.event === 'thinking') {
       // thinking events are the live thought stream: pre-plan ones (step_id null) used to land in a bucket
       // nobody rendered, so the agent looked silent until its first tool. They now hang under the message.
@@ -456,10 +460,10 @@ defineExpose({ scroller })
 .col{max-width:800px;margin:0 auto;padding:16px 24px 190px}
 .date{padding:24px 0 8px;text-align:center;font-size:12px;line-height:18px;color:var(--text-3)}
 .row{display:flex;flex-direction:column}
-.row--user{align-items:flex-end;margin:22px 0 30px}
-.bubble--user{max-width:90%;background:var(--bubble);border:0;border-radius:12px 12px 4px 12px;padding:12px 14px}
+.row--user{align-items:flex-end;margin:22px 0 40px}
+.bubble--user{max-width:90%;background:var(--bubble);border:0;border-radius:12px 12px 4px 12px;padding:14px 14px 12px}
 .pending{opacity:.7}
-.msg{padding-top:10px}
+.msg{padding-top:12px}
 .bubble--user .md{margin-top:0}
 /* live: every link in a user message carries a 1em site icon + 4px gap (lucide "earth" as the neutral icon) */
 .bubble--user .md :deep(a)::before{content:"";display:inline-block;width:1em;height:1em;margin-inline-end:4px;vertical-align:-2px;background:var(--icon-tertiary,#858481);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.54 15H17a2 2 0 0 0-2 2v4.54'/%3E%3Cpath d='M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17'/%3E%3Cpath d='M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05'/%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.54 15H17a2 2 0 0 0-2 2v4.54'/%3E%3Cpath d='M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17'/%3E%3Cpath d='M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05'/%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E") center/contain no-repeat}

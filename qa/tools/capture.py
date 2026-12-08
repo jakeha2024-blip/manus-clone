@@ -169,7 +169,15 @@ def main():
     srv = serve(A.dist, A.port) if not A.clone_base and any(t['kind'] == 'clone' for t in TARGETS) else None
     log = {}
     with sync_playwright() as pw:
-        b = pw.chromium.launch(args=['--disable-gpu', '--no-sandbox', '--font-render-hinting=none'])
+        launch = dict(args=['--disable-gpu', '--no-sandbox', '--font-render-hinting=none'])
+        _px = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
+        if _px and not os.environ.get('CAPTURE_NO_PROXY'):  # boxes whose outbound HTTPS only works through a proxy
+            from urllib.parse import urlsplit, unquote
+            u = urlsplit(_px)
+            launch['proxy'] = {'server': f'{u.scheme}://{u.hostname}:{u.port}', 'bypass': '127.0.0.1,localhost'}
+            if u.username:
+                launch['proxy'].update(username=unquote(u.username), password=unquote(u.password or ''))
+        b = pw.chromium.launch(**launch)
         for t in TARGETS:
             ctx = b.new_context(viewport={'width': A.w, 'height': A.h}, device_scale_factor=1, locale=A.locale,
                                 timezone_id='America/Los_Angeles', color_scheme=A.scheme)

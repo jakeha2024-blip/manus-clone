@@ -1,0 +1,11 @@
+[
+ {
+  "text": "Report result",
+  "css_duration": "0.28s, 0.28s",
+  "css_easing": "cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1)",
+  "props": "opacity, transform",
+  "measured_ms": 265,
+  "fps": 60.0,
+  "frames": 16
+ }
+]

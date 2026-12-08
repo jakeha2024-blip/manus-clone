@@ -35,7 +35,6 @@ const P = {
 }
 const top = [
   { k: 'new', label: 'New task', act: () => go('/') },
-  { k: 'search', label: 'Search', act: showSearch },
   { k: 'library', label: 'Library', act: () => { flyout.value = ''; go('/library') } }, { k: 'plugins', label: 'Plugins & skills', act: () => openSettings('skills') },
   { k: 'auto', label: 'Automations', act: () => openSettings('automations') },
   { k: 'browser', label: 'My Browser', act: () => openSettings('computer') }, { k: 'web', label: 'Websites', act: () => go('/library/websites') },

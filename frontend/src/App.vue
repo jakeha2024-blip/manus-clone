@@ -39,7 +39,7 @@ import PublicView from './views/PublicView.vue'
 const demo = new URLSearchParams(location.search).get('demo') === '1'
 const account = ref({ configured: false, requires_token: false })
 const ready = ref(demo)
-const publicPage = computed(() => route.value.name === 'pricing' ||
+const publicPage = computed(() =>
   (!demo && !account.value.configured && route.value.name !== 'share'))
 
 if (!demo) fetch('/api/session').then(r => r.ok ? r.json() : null)
@@ -51,17 +51,16 @@ watch([route, publicPage], ([r, isPublic]) => {
 }, { immediate: true })
 </script>
 <template>
-  <PublicView v-if="publicPage && (ready || route.name === 'pricing')" :pricing="route.name === 'pricing'" :account="account"
+  <PublicView v-if="publicPage && ready" :account="account"
     @enter="account = { ...account, configured: true }"/>
   <div v-else-if="!publicPage" class="shell">
     <!-- The task screen is full-bleed: the live reference for it (the public share page) has no rail,
          and its chat/computer split is measured at 0–720 / 720–1440 of the whole viewport.
          A share link (?/#/share/<token>) is the same read-only screen with no account rail either. -->
-    <Sidebar v-if="route.name !== 'task' && route.name !== 'share' && !isPhone"/>
+    <Sidebar v-if="route.name !== 'task' && route.name !== 'share' && (!isPhone || route.name === 'home')"/>
     <main class="main">
       <MobileHome v-if="isPhone && ['project', 'library', 'settings'].includes(route.name)" compact/>
-      <MobileHome v-if="route.name==='home' && isPhone"/>
-      <HomeView v-else-if="route.name==='home'"/>
+      <HomeView v-if="route.name==='home'"/>
       <TaskView v-else-if="route.name==='task'"/>
       <ShareView v-else-if="route.name==='share'" :token="route.token" :key="route.token"/>
       <ProjectView v-else-if="route.name==='project'" :id="route.id"/>

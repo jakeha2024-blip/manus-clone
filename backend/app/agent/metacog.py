@@ -76,7 +76,7 @@ class Ledger:
         self.unknown = [u for u in self.unknown if u not in drop]
 
     def verified_by(self, tool: str, observation: object) -> None:
-        s = _short(observation)
+        s = _short(_readable(observation))
         if not s:
             return
         self.verified = (self.verified + [{"tool": tool, "fact": s}])[-self.limit:]
@@ -152,6 +152,39 @@ class Ledger:
                 out.append(("확인하지 못한 것:" if ko else "Not checked:"))
                 out += [f"- {x[:140]}" for x in self.unknown[-4:]]
         return out
+
+
+_READABLE_KEYS = ("stdout", "output", "result", "answer", "text", "content", "title", "summary")
+
+
+def _readable(observation: object) -> str:
+    """A tool observation as a sentence a person can read: never a raw JSON object in the closing note.
+
+    A live "1+1" run on 2026-12-08 ended with `Checked: - {"language": "python", "exit_code": 0, ...}`.
+    JSON observations are reduced to their human field (stdout, output, title...), else dropped.
+    """
+    obj = observation
+    if isinstance(obj, str) and obj.lstrip()[:1] in "{[":
+        try:
+            import json as _json
+            obj = _json.loads(obj)
+        except Exception:
+            return ""  # a truncated JSON blob is never readable
+    if isinstance(obj, dict):
+        for k in _READABLE_KEYS:
+            v = obj.get(k)
+            if isinstance(v, str) and v.strip():
+                return v.strip()
+        console = obj.get("console")
+        if isinstance(console, list):
+            outs = [str(c.get("output") or "").strip() for c in console if isinstance(c, dict)]
+            outs = [o for o in outs if o]
+            if outs:
+                return outs[-1]
+        return ""
+    if isinstance(obj, list):
+        return ""
+    return "" if obj is None else str(obj)
 
 
 def _pick(value, limit: int, max_items: int = 5) -> list[str]:

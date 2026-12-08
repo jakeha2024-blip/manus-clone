@@ -2,7 +2,6 @@
 import { ref } from 'vue'
 export const route=ref(parse())
 function parse(){const h=location.hash.slice(1)||'/';
-  if(location.pathname.replace(/\/$/,'')==='/pricing')return{name:'pricing'}
   const t=h.match(/^\/task\/(.+)$/);if(t)return{name:'task',id:t[1]}
   const s=h.match(/^\/share\/([^/?#]+)/);if(s)return{name:'share',token:s[1]}
   const p=h.match(/^\/project\/([a-f0-9]+)$/);if(p)return{name:'project',id:p[1]}

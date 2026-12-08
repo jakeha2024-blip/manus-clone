@@ -10,7 +10,7 @@ from posixpath import normpath
 from ..config import settings
 from ..db import get_db
 from ..events import streams
-from ..llm import ModelRequestError, get_llm, managed_agent_models, repair_json
+from ..llm import ModelRequestError, get_llm, managed_agent_models, repair_json, strip_think
 from ..personal import agent_preferences
 from ..sandbox.base import make_sandbox
 from ..workers import distributed as dw
@@ -20,6 +20,7 @@ from . import context as ctxmod
 from . import guard, metacog, patterns, playbooks
 from . import answer as quick
 from .reply import ack_for, final_report, is_korean, keep_user_script, sanitize
+from .reply import is_tool_call as reply_is_tool_call
 from .recovery import Budget, BudgetExceeded
 from . import deliver
 from .tools import TOOLS, TOOLKIT, SUBAGENT_TOOLS, browser, tools_for_task, run_tool, observation
@@ -384,6 +385,9 @@ class Runner:
         await s.emit("message", {"role": "assistant", "content": ack_for(message)})  # instant ack, no LLM
         await s.emit("model_selected", {"model": self.llm.model})
         db.update_session(self.sid, status="running")
+        if not attachments and not prepare and not extract and (quick.is_direct(message) or quick.is_compose(message)) \
+                and await self._direct(message, explicit_title):
+            return  # answered from the model's own knowledge: no computer, no plan, no tool
         # The first thought line goes out before any slow work: the computer takes seconds to boot and the
         # plan takes a model round-trip, so the screen must already be alive when they happen.
         first_thought = "요청을 읽는 중이에요" if is_korean(message) else "Reading your request"
@@ -553,6 +557,47 @@ class Runner:
             else:
                 sandbox_task.exception() if not sandbox_task.cancelled() else None
             await sbx.stop()
+
+    async def _direct(self, message: str, explicit_title=None) -> bool:
+        """Answer a one-line request without the sandbox (see answer.is_direct). False hands it to the full loop."""
+        s, db, ko = self.s, get_db(), is_korean(message)
+        await s.emit("thinking", {"step_id": None, "text": "바로 답할 수 있는 질문이에요" if ko else "Answering directly",
+                                  "mode": self.thinking.name, "live": True})
+        text = quick.arithmetic(message)
+        target = quick.length_target(message) if quick.is_compose(message) else None
+        system = quick.compose_sys(target) if quick.is_compose(message) else quick.DIRECT_SYS
+        attempts = 0
+        while not text or (target and not quick.length_ok(text, target) and attempts < 2):
+            prompt = [{"role": "system", "content": system}, {"role": "user", "content": message}]
+            if text and target:  # one measured revision: the count is computed here, never guessed by the model
+                n, unit = target
+                prompt += [{"role": "assistant", "content": text},
+                           {"role": "user", "content": f"That is {quick.measure(text, unit)} {unit}. Rewrite it to about "
+                                                       f"{n} {unit}, same content and language. Output only the text."}]
+            try:
+                reply = await asyncio.wait_for(self.llm.complete(prompt), 90)
+            except Exception:  # a slow or failing model falls back to the normal run
+                if text:
+                    break
+                return False
+            attempts += 1
+            fresh = sanitize(strip_think(reply), limit=6000)
+            if not fresh or reply_is_tool_call(fresh):
+                if text:
+                    break
+                return False
+            if not text or not target or abs(quick.measure(fresh, target[1]) - target[0]) <= abs(quick.measure(text, target[1]) - target[0]):
+                text = fresh
+            if attempts >= 2:
+                break
+        title = explicit_title or sanitize(message, limit=120, fallback=message[:40]) or message[:40]
+        if db.set_automatic_title(self.sid, title):
+            await s.emit("title", {"title": title})
+        await s.emit("message", {"role": "assistant", "content": text})
+        await s.emit("done", {})
+        await s.emit("status_update", {"agent_status": "completed"})
+        db.update_session(self.sid, status="completed")
+        return True
 
     async def _replan(self, ctx, history, pending, cap):
         try:
